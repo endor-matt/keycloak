@@ -13,13 +13,9 @@
   ignore_errors: yes
 
 - name: Run mvn command on the remote hosts
-  ansible.builtin.shell: |
-    set -o pipefail
-    cd {{ kc_home }}
-    echo "{{ mvn_params }}"
-    ./mvnw {{ mvn_params }}
-  args:
-    executable: /usr/bin/bash
+  ansible.builtin.command:
+    argv: "{{ ['./mvnw'] + mvn_params.split() }}"
+    chdir: "{{ kc_home }}"
   # Tests can run for hours. To prevent the test from failing when the SSH connection breaks, use asynchronous polling.
   async: 86400
   poll: 10
