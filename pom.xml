@@ -87,6 +87,7 @@
         <!-- Versions used mostly for Undertow server, aligned with WildFly -->
         <jboss.dmr.version>1.5.1.Final</jboss.dmr.version>
 
+        <bouncycastle.version>1.84</bouncycastle.version>
         <bouncycastle.pkixfips.version>2.0.7</bouncycastle.pkixfips.version>
         <bouncycastle.bcfips.version>2.0.0</bouncycastle.bcfips.version>
         <bouncycastle.bctls-fips.version>2.0.19</bouncycastle.bctls-fips.version>
@@ -383,6 +384,20 @@
                 <groupId>org.glassfish.jaxb</groupId>
                 <artifactId>xsom</artifactId>
                 <version>${org.glassfish.jaxb.xsom.version}</version>
+            </dependency>
+
+            <!-- Pin bcprov-jdk18on and bcpkix-jdk18on to 1.84 to fix GHSA-p93r-85wp-75v3
+                 (Endor UIA 6a2d6e8de00f41c0f35750b4, 6a2d6ef1e00f41c0f35754be, 6a2d6f79164dd7d0aa890313).
+                 These are otherwise version-managed by the Quarkus BOM at 1.78.1. -->
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcprov-jdk18on</artifactId>
+                <version>${bouncycastle.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bcpkix-jdk18on</artifactId>
+                <version>${bouncycastle.version}</version>
             </dependency>
 
             <dependency>
